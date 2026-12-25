@@ -1,66 +1,333 @@
-const cityWeather = {
-  chennai: { name: "Chennai, India", temp: 29, feels: 32, condition: "Partly cloudy", icon: "🌤️", humidity: "72%", wind: "14 km/h", uv: "6 · High" },
-  salem: { name: "Salem, India", temp: 28, feels: 30, condition: "Mostly sunny", icon: "☀️", humidity: "61%", wind: "10 km/h", uv: "7 · High" },
-  bengaluru: { name: "Bengaluru, India", temp: 24, feels: 25, condition: "Cloudy", icon: "☁️", humidity: "68%", wind: "12 km/h", uv: "4 · Moderate" },
-  mumbai: { name: "Mumbai, India", temp: 30, feels: 33, condition: "Sunny", icon: "☀️", humidity: "66%", wind: "16 km/h", uv: "8 · Very high" },
-  delhi: { name: "Delhi, India", temp: 21, feels: 20, condition: "Clear", icon: "🌤️", humidity: "48%", wind: "8 km/h", uv: "3 · Moderate" }
+
+// ==========================================
+// 1. SAMPLE WEATHER DATA
+// ==========================================
+
+const sampleWeather = {
+
+  current: {
+    city: "Chennai, India",
+    temperature: 29,
+    feelsLike: 32,
+    condition: "Partly cloudy",
+    humidity: "72%",
+    wind: "14 km/h",
+    uv: "6 · High",
+    date: "2026-12-25"
+  },
+
+  daily: [
+    {
+      date: "2026-12-26",
+      high: 31,
+      low: 24,
+      condition: "Sunny"
+    },
+    {
+      date: "2026-12-27",
+      high: 30,
+      low: 24,
+      condition: "Partly cloudy"
+    },
+    {
+      date: "2026-12-28",
+      high: 29,
+      low: 23,
+      condition: "Light rain"
+    },
+    {
+      date: "2026-12-29",
+      high: 30,
+      low: 24,
+      condition: "Cloudy"
+    },
+    {
+      date: "2026-12-30",
+      high: 32,
+      low: 25,
+      condition: "Sunny"
+    },
+    {
+      date: "2026-12-31",
+      high: 31,
+      low: 24,
+      condition: "Partly cloudy"
+    },
+    {
+      date: "2027-01-01",
+      high: 28,
+      low: 23,
+      condition: "Rain"
+    }
+  ]
+
 };
 
-const forecastSets = {
-  chennai: [["Tue","☀️",31,24,"Sunny"],["Wed","🌤️",30,24,"Partly cloudy"],["Thu","🌦️",29,23,"Light rain"],["Fri","⛅",30,24,"Cloudy"],["Sat","☀️",32,25,"Sunny"],["Sun","🌤️",31,24,"Partly cloudy"],["Mon","🌧️",28,23,"Rain"]],
-  salem: [["Tue","☀️",30,21,"Sunny"],["Wed","🌤️",29,21,"Partly cloudy"],["Thu","☀️",31,20,"Sunny"],["Fri","⛅",29,20,"Cloudy"],["Sat","☀️",30,21,"Sunny"],["Sun","🌤️",29,20,"Partly cloudy"],["Mon","🌦️",28,20,"Light rain"]],
-  bengaluru: [["Tue","⛅",25,18,"Cloudy"],["Wed","🌤️",26,18,"Partly cloudy"],["Thu","🌦️",24,18,"Light rain"],["Fri","☁️",24,17,"Cloudy"],["Sat","☀️",26,18,"Sunny"],["Sun","🌤️",25,18,"Partly cloudy"],["Mon","🌦️",24,17,"Light rain"]],
-  mumbai: [["Tue","☀️",31,24,"Sunny"],["Wed","☀️",32,24,"Sunny"],["Thu","🌤️",31,25,"Partly cloudy"],["Fri","☀️",32,24,"Sunny"],["Sat","🌤️",31,24,"Partly cloudy"],["Sun","☀️",32,25,"Sunny"],["Mon","⛅",30,24,"Cloudy"]],
-  delhi: [["Tue","🌤️",22,11,"Clear"],["Wed","☀️",23,12,"Sunny"],["Thu","⛅",21,11,"Cloudy"],["Fri","🌤️",22,10,"Partly cloudy"],["Sat","☀️",23,11,"Sunny"],["Sun","🌤️",22,10,"Partly cloudy"],["Mon","☁️",20,10,"Cloudy"]]
-};
+
+// ==========================================
+// 2. SELECT HTML ELEMENTS
+// ==========================================
 
 const form = document.querySelector("#search-form");
+
 const cityInput = document.querySelector("#city-input");
+
 const note = document.querySelector("#search-note");
 
-function renderForecast(cityKey) {
-  const forecastRow = document.querySelector("#forecast-row");
-  forecastRow.replaceChildren();
-  forecastSets[cityKey].forEach(([day, icon, high, low, condition]) => {
-    const card = document.createElement("article");
-    card.className = "forecast-card";
-    const values = [
-      ["span", "forecast-day", day],
-      ["span", "forecast-icon", icon],
-      ["strong", "forecast-high", `${high}°`],
-      ["span", "forecast-low", `${low}°`],
-      ["span", "forecast-condition", condition]
-    ];
-    values.forEach(([tag, className, value]) => {
-      const element = document.createElement(tag);
-      element.className = className;
-      element.textContent = value;
-      card.append(element);
-    });
-    forecastRow.append(card);
-  });
+const unitToggle = document.querySelector("#unit-toggle");
+
+const forecastRow = document.querySelector("#forecast-row");
+
+
+// ==========================================
+// 3. TEMPERATURE UNIT
+// ==========================================
+
+// Default temperature unit is Celsius.
+
+let unit = "C";
+
+
+// Convert Celsius to Fahrenheit.
+
+function toFahrenheit(c) {
+
+  return Math.round((c * 9 / 5) + 32);
+
 }
 
-function showWeather(cityKey) {
-  const weather = cityWeather[cityKey];
-  document.querySelector("#city-name").textContent = weather.name;
-  document.querySelector("#temperature").textContent = weather.temp;
-  document.querySelector("#feels-like").textContent = `${weather.feels}°`;
-  document.querySelector("#condition").textContent = weather.condition;
-  document.querySelector("#current-icon").textContent = weather.icon;
-  document.querySelector("#humidity").textContent = weather.humidity;
-  document.querySelector("#wind").textContent = weather.wind;
-  document.querySelector("#uv").textContent = weather.uv;
-  renderForecast(cityKey);
-  note.textContent = "Showing example weather data for this city.";
-}
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const cityKey = cityInput.value.trim().toLowerCase();
-  if (cityWeather[cityKey]) {
-    showWeather(cityKey);
-  } else {
-    note.textContent = "City not in this demo yet. Try Chennai, Salem, Bengaluru, Mumbai or Delhi.";
+// Display temperature based on selected unit.
+
+function formatTemperature(temp) {
+
+  if (unit === "F") {
+
+    return `${toFahrenheit(temp)}°F`;
+
   }
+
+  return `${Math.round(temp)}°C`;
+
+}
+
+
+// ==========================================
+// 4. WEATHER EMOJI HELPER
+// ==========================================
+
+function getWeatherEmoji(condition) {
+
+  const weatherEmojis = {
+
+    sunny: "☀️",
+
+    clear: "🌤️",
+
+    cloudy: "☁️",
+
+    "partly cloudy": "🌤️",
+
+    "mostly sunny": "🌤️",
+
+    rain: "🌧️",
+
+    rainy: "🌧️",
+
+    "light rain": "🌦️"
+
+  };
+
+  return weatherEmojis[condition.toLowerCase()] || "🌤️";
+
+}
+
+
+// ==========================================
+// 5. RENDER CURRENT WEATHER
+// ==========================================
+
+function renderCurrent(data) {
+
+  document.querySelector("#city-name").textContent =
+    data.city;
+
+  document.querySelector("#current-date").textContent =
+    new Date(data.date).toLocaleDateString("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+
+  document.querySelector("#condition").textContent =
+    data.condition;
+
+  document.querySelector("#current-icon").textContent =
+    getWeatherEmoji(data.condition);
+
+  document.querySelector("#temperature").textContent =
+    unit === "F"
+      ? toFahrenheit(data.temperature)
+      : data.temperature;
+
+  document.querySelector("#temperature-unit").textContent =
+    unit === "F" ? "°F" : "°C";
+
+  document.querySelector("#feels-like").textContent =
+    formatTemperature(data.feelsLike);
+
+  document.querySelector("#humidity").textContent =
+    data.humidity;
+
+  document.querySelector("#wind").textContent =
+    data.wind;
+
+  document.querySelector("#uv").textContent =
+    data.uv;
+
+}
+
+
+// ==========================================
+// 6. RENDER 7-DAY FORECAST
+// ==========================================
+
+function renderForecast(days) {
+
+  // Clear previous forecast cards.
+
+  forecastRow.innerHTML = "";
+
+  // Create new cards using the weather data.
+
+  days.forEach(function(day) {
+
+    const weekday = new Date(day.date).toLocaleDateString(
+      "en-IN",
+      {
+        weekday: "short"
+      }
+    );
+
+    const card = document.createElement("article");
+
+    card.className = "forecast-card";
+
+    card.innerHTML = `
+
+      <span class="forecast-day">
+        ${weekday}
+      </span>
+
+      <span class="forecast-icon">
+        ${getWeatherEmoji(day.condition)}
+      </span>
+
+      <strong class="forecast-high">
+        ${formatTemperature(day.high)}
+      </strong>
+
+      <span class="forecast-low">
+        ${formatTemperature(day.low)}
+      </span>
+
+      <span class="forecast-condition">
+        ${day.condition}
+      </span>
+
+    `;
+
+    forecastRow.appendChild(card);
+
+  });
+
+}
+
+
+// ==========================================
+// 7. RENDER COMPLETE DASHBOARD
+// ==========================================
+
+function renderDashboard() {
+
+  renderCurrent(sampleWeather.current);
+
+  renderForecast(sampleWeather.daily);
+
+}
+
+
+// ==========================================
+// 8. CELSIUS / FAHRENHEIT TOGGLE
+// ==========================================
+
+unitToggle.addEventListener("click", function() {
+
+  // Change the selected temperature unit.
+
+  unit = unit === "C" ? "F" : "C";
+
+  // Update the button text.
+
+  unitToggle.textContent =
+    unit === "C" ? "Switch to °F" : "Switch to °C";
+
+  // Re-render all weather information.
+
+  renderDashboard();
+
 });
+
+
+// ==========================================
+// 9. CITY SEARCH FORM
+// ==========================================
+
+form.addEventListener("submit", function(event) {
+
+  // Prevent page reload.
+
+  event.preventDefault();
+
+  // Read the city name.
+
+  const cityName = cityInput.value.trim();
+
+  // Check whether the input is empty.
+
+  if (cityName === "") {
+
+    note.textContent = "Please enter a city name!";
+
+    return;
+
+  }
+
+  // Update only the displayed city name.
+  // This is sample weather data, not live weather.
+
+  sampleWeather.current.city = cityName;
+
+  // Show updated dashboard.
+
+  renderDashboard();
+
+  // Display a message.
+
+  note.textContent =
+    `Showing sample weather data for ${cityName}.`;
+
+  // Clear the search box.
+
+  cityInput.value = "";
+
+});
+
+
+// ==========================================
+// 10. INITIAL PAGE LOAD
+// ==========================================
+
+// Display weather when the page opens.
+
+renderDashboard();

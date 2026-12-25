@@ -1,19 +1,22 @@
-# WeatherNow — City Weather Dashboard
+# WeatherNow – City Weather Dashboard
 
-A beginner-friendly, responsive weather dashboard built with **HTML and CSS**.
+## Project Description
+WeatherNow is a responsive weather dashboard built using HTML, CSS, and JavaScript. It displays current weather information and a 7-day weather forecast using sample weather data.
 
-## Features
-- Accessible city search form with a visible screen-reader label.
-- Current-weather card with city, temperature, condition, humidity, wind speed and UV index.
-- Seven consistent forecast cards.
-- Responsive layout with horizontal forecast scrolling on smaller screens.
-- CSS custom properties for consistent colours, spacing and styling.
-- Sample city data for Chennai, Salem, Bengaluru, Mumbai and Delhi.
+## Week 2 Features
+- Dynamic weather dashboard using JavaScript objects and arrays.
+- Current weather rendering using `renderCurrent()`.
+- Seven-day forecast generated dynamically using `renderForecast()`.
+- Weather condition emojis using `getWeatherEmoji()`.
+- Celsius and Fahrenheit temperature conversion.
+- Interactive city search form.
+- Empty search validation.
+- Responsive user interface.
 
-> **Note:** This is a front-end layout/demo. The displayed weather values are sample data, not live forecasts. A weather API can be connected in a later version.
+## Technologies Used
+- HTML5
+- CSS3
+- JavaScript
 
-## Files
-- `index.html` — page structure and content
-- `style.css` — layout, colours and responsive design
-- `script.js` — sample city search and forecast rendering
-
+## Note
+This project currently uses sample weather data. Live weather API integration can be added in a future update.

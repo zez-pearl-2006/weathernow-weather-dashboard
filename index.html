@@ -1,80 +1,183 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A clean, responsive weather dashboard project.">
+
   <title>WeatherNow | City Weather Dashboard</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <main class="app-shell">
+
+    <!-- HEADER -->
     <header class="topbar">
       <a class="brand" href="#" aria-label="WeatherNow home">
         <span class="brand-icon" aria-hidden="true">☀</span>
         <span>Weather<span class="brand-light">Now</span></span>
       </a>
+
       <span class="today-label">YOUR DAILY WEATHER UPDATE</span>
     </header>
 
+    <!-- INTRODUCTION -->
     <section class="intro">
       <p class="eyebrow">WEATHER AT A GLANCE</p>
+
       <h1>Find your <span>forecast.</span></h1>
-      <p class="intro-copy">A little sunshine, a little planning. Stay one step ahead of the weather.</p>
+
+      <p class="intro-copy">
+        A little sunshine, a little planning.
+        Stay one step ahead of the weather.
+      </p>
     </section>
 
+    <!-- CITY SEARCH -->
     <form class="search-form" id="search-form">
-      <label class="sr-only" for="city-input">Enter a city name</label>
+
+      <label class="sr-only" for="city-input">
+        Enter a city name
+      </label>
+
       <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="city-input" name="city" type="text" placeholder="Search for a city..." autocomplete="off" required>
-      <button type="submit">Search <span aria-hidden="true">→</span></button>
+
+      <input
+        id="city-input"
+        name="city"
+        type="text"
+        placeholder="Search for a city..."
+        autocomplete="off"
+      >
+
+      <button type="submit">
+        Search <span aria-hidden="true">→</span>
+      </button>
+
     </form>
-    <p class="search-note" id="search-note" aria-live="polite">Try Chennai, Salem, Bengaluru, Mumbai or Delhi.</p>
 
+    <p class="search-note" id="search-note" aria-live="polite">
+      Try Chennai, Salem, Bengaluru, Mumbai or Delhi.
+    </p>
+
+    <!-- CURRENT WEATHER -->
     <section class="current-card" aria-labelledby="current-heading">
+
       <div class="current-main">
+
         <div>
-          <p class="card-kicker" id="current-heading">CURRENT WEATHER</p>
-          <h2 id="city-name">Chennai, India</h2>
-          <p class="date-line" id="current-date">Monday, 16 December</p>
-          <p class="condition" id="condition">Partly cloudy</p>
+          <p class="card-kicker" id="current-heading">
+            CURRENT WEATHER
+          </p>
+
+          <h2 id="city-name"></h2>
+
+          <p class="date-line" id="current-date"></p>
+
+          <p class="condition" id="condition"></p>
         </div>
-        <div class="weather-symbol" id="current-icon" aria-hidden="true">🌤️</div>
+
+        <div class="weather-symbol" id="current-icon" aria-hidden="true">
+        </div>
+
       </div>
+
       <div class="temperature-row">
-        <p class="temperature"><span id="temperature">29</span><span class="degree">°</span></p>
-        <p class="feels-like">Feels like <strong id="feels-like">32°</strong></p>
+
+        <p class="temperature">
+          <span id="temperature"></span>
+          <span class="degree" id="temperature-unit">°C</span>
+        </p>
+
+        <p class="feels-like">
+          Feels like
+          <strong id="feels-like"></strong>
+        </p>
+
       </div>
+
       <div class="weather-details">
-        <div class="detail-item"><span class="detail-icon" aria-hidden="true">💧</span><div><span class="detail-label">HUMIDITY</span><strong id="humidity">72%</strong></div></div>
-        <div class="detail-item"><span class="detail-icon" aria-hidden="true">🌬️</span><div><span class="detail-label">WIND SPEED</span><strong id="wind">14 km/h</strong></div></div>
-        <div class="detail-item"><span class="detail-icon" aria-hidden="true">☀️</span><div><span class="detail-label">UV INDEX</span><strong id="uv">6 · High</strong></div></div>
+
+        <div class="detail-item">
+          <span class="detail-icon" aria-hidden="true">💧</span>
+
+          <div>
+            <span class="detail-label">HUMIDITY</span>
+            <strong id="humidity"></strong>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon" aria-hidden="true">🌬️</span>
+
+          <div>
+            <span class="detail-label">WIND SPEED</span>
+            <strong id="wind"></strong>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-icon" aria-hidden="true">☀️</span>
+
+          <div>
+            <span class="detail-label">UV INDEX</span>
+            <strong id="uv"></strong>
+          </div>
+        </div>
+
       </div>
+
     </section>
 
+    <!-- FORECAST -->
     <section class="forecast-section" aria-labelledby="forecast-heading">
+
       <div class="section-heading">
-        <div><p class="card-kicker">PLAN AHEAD</p><h2 id="forecast-heading">7-day forecast</h2></div>
-        <span class="week-label">NEXT 7 DAYS</span>
+
+        <div>
+          <p class="card-kicker">PLAN AHEAD</p>
+          <h2 id="forecast-heading">7-day forecast</h2>
+        </div>
+
+        <div class="forecast-actions">
+
+          <button
+            type="button"
+            id="unit-toggle"
+            class="unit-toggle"
+            aria-label="Switch temperature unit"
+          >
+            °C / °F
+          </button>
+
+          <span class="week-label">NEXT 7 DAYS</span>
+
+        </div>
+
       </div>
+
+      <!-- JavaScript creates the forecast cards here -->
       <div class="forecast-row" id="forecast-row">
-        <article class="forecast-card"><span class="forecast-day">Tue</span><span class="forecast-icon">☀️</span><strong class="forecast-high">31°</strong><span class="forecast-low">24°</span><span class="forecast-condition">Sunny</span></article>
-        <article class="forecast-card"><span class="forecast-day">Wed</span><span class="forecast-icon">🌤️</span><strong class="forecast-high">30°</strong><span class="forecast-low">24°</span><span class="forecast-condition">Partly cloudy</span></article>
-        <article class="forecast-card"><span class="forecast-day">Thu</span><span class="forecast-icon">🌦️</span><strong class="forecast-high">29°</strong><span class="forecast-low">23°</span><span class="forecast-condition">Light rain</span></article>
-        <article class="forecast-card"><span class="forecast-day">Fri</span><span class="forecast-icon">⛅</span><strong class="forecast-high">30°</strong><span class="forecast-low">24°</span><span class="forecast-condition">Cloudy</span></article>
-        <article class="forecast-card"><span class="forecast-day">Sat</span><span class="forecast-icon">☀️</span><strong class="forecast-high">32°</strong><span class="forecast-low">25°</span><span class="forecast-condition">Sunny</span></article>
-        <article class="forecast-card"><span class="forecast-day">Sun</span><span class="forecast-icon">🌤️</span><strong class="forecast-high">31°</strong><span class="forecast-low">24°</span><span class="forecast-condition">Partly cloudy</span></article>
-        <article class="forecast-card"><span class="forecast-day">Mon</span><span class="forecast-icon">🌧️</span><strong class="forecast-high">28°</strong><span class="forecast-low">23°</span><span class="forecast-condition">Rain</span></article>
       </div>
+
     </section>
 
+    <!-- FOOTER -->
     <footer class="footer">
-      <span>WeatherNow</span><span>Made with HTML, CSS & JavaScript</span><span class="sample-label">SAMPLE DATA · DEMO PROJECT</span>
+
+      <span>WeatherNow</span>
+
     </footer>
+
   </main>
 </body>
 </html>
